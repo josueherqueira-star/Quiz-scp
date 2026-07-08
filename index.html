@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>👽 Quiz SCP 👽</title>
+    <style>
+        /* O puro suco dos anos 2000 */
+        body {
+            background-color: #000033; /* Azul espaço profundo */
+            /* Céu estrelado feito em CSS puro - sem depender de link externo quebrado */
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #FFFFFF, transparent),
+                radial-gradient(2px 2px at 60px 120px, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 100px 60px, #FFFFFF, transparent),
+                radial-gradient(2px 2px at 140px 180px, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 180px 20px, #00FFFF, transparent),
+                radial-gradient(2px 2px at 220px 100px, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 260px 150px, #FF00FF, transparent),
+                radial-gradient(2px 2px at 30px 200px, #FFFFFF, transparent),
+                radial-gradient(1px 1px at 320px 80px, #FFFFFF, transparent),
+                radial-gradient(2px 2px at 360px 40px, #FFFF00, transparent);
+            background-repeat: repeat;
+            background-size: 400px 220px;
+            color: #00FF00; /* Texto verde neon tipo Matrix */
+            font-family: "Comic Sans MS", "Chalkboard SE", sans-serif; /* A fonte suprema */
+            text-align: center;
+            margin: 0;
+            padding: 0;
+        }
+
+        h1 {
+            color: #FF00FF;
+            text-shadow: 3px 3px #FFFF00;
+            font-size: 40px;
+        }
+
+        .marquee-container {
+            background-color: #FF0000;
+            color: #FFFF00;
+            font-size: 24px;
+            font-weight: bold;
+            padding: 10px;
+            border-top: 3px solid #FFFF00;
+            border-bottom: 3px solid #FFFF00;
+        }
+
+        .container {
+            width: 85%;
+            margin: 20px auto;
+            background-color: rgba(0, 0, 0, 0.85); /* Fundo escuro para ler o texto */
+            border: 6px dashed #FF00FF;
+            padding: 20px;
+            box-shadow: 0px 0px 20px #00FFFF;
+        }
+
+        .question-block {
+            border: 4px groove #00FFFF;
+            margin: 30px 0;
+            padding: 20px;
+            background-color: #4B0082; /* Roxo escuro */
+            color: #FFFFFF;
+            text-align: left;
+        }
+
+        .pergunta-titulo {
+            font-size: 22px;
+            color: #FFFF00;
+        }
+
+        /* Estilo dos placeholders de imagem */
+        .img-placeholder {
+            border: 3px dotted #FF00FF;
+            background-color: #333;
+            color: #FFF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 10px 0;
+            font-size: 14px;
+        }
+        
+        .img-pergunta {
+            width: 100%;
+            max-width: 400px;
+            height: 200px;
+        }
+
+        .img-alternativa {
+            width: 80px;
+            height: 80px;
+            display: inline-flex;
+            vertical-align: middle;
+            margin-right: 10px;
+        }
+
+        .alternativa {
+            margin: 15px 0;
+            font-size: 18px;
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.5);
+            margin-right: 15px;
+        }
+
+        /* Efeito piscante lendário */
+        .blink_me {
+            animation: blinker 1s linear infinite;
+        }
+        @keyframes blinker {
+            50% { opacity: 0; }
+        }
+
+        button {
+            background-color: #00FF00;
+            color: #000000;
+            font-size: 28px;
+            font-weight: bold;
+            border: 5px outset #FF00FF;
+            padding: 15px 30px;
+            cursor: pointer;
+            font-family: "Comic Sans MS";
+            margin-top: 20px;
+        }
+
+        button:hover {
+            background-color: #FFFF00;
+        }
+
+        #result {
+            margin-top: 30px;
+            font-size: 24px;
+            background-color: #FF0000;
+            color: #FFFF00;
+            padding: 20px;
+            border: 5px dotted #FFF;
+            display: none;
+        }
+
+        .gabarito {
+            font-size: 18px;
+            text-align: left;
+            margin-top: 20px;
+            color: #FFF;
+        }
+
+        /* Ajustes para telas pequenas (iPhone e outros celulares) */
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+                padding: 10px;
+            }
+
+            h1 {
+                font-size: 28px;
+            }
+
+            .marquee-container {
+                font-size: 16px;
+            }
+
+            .pergunta-titulo {
+                font-size: 18px;
+            }
+
+            .img-pergunta {
+                max-width: 100%;
+                height: auto;
+                max-height: 220px;
+            }
+
+            .img-alternativa {
+                width: 50px;
+                height: 50px;
+                margin-right: 8px;
+            }
+
+            .alternativa {
+                font-size: 16px;
+            }
+
+            input[type="radio"] {
+                transform: scale(1.2);
+                margin-right: 8px;
+            }
+
+            button {
+                font-size: 20px;
+                padding: 12px 20px;
+            }
+
+            #music-toggle {
+                font-size: 14px;
+                padding: 8px 12px;
+            }
+        }
+
+        /* Botão de música estilo anos 2000 */
+        #music-toggle {
+            display: inline-block;
+            background-color: #FFFF00;
+            color: #000080;
+            font-size: 16px;
+            font-weight: bold;
+            border: 4px outset #FF00FF;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-family: "Comic Sans MS";
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px #00FFFF;
+            margin: 10px 0 20px 0;
+        }
+
+        #music-toggle:hover {
+            background-color: #00FF00;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Player do YouTube escondido, usado só como fonte de áudio -->
+    <div style="position:absolute; width:1px; height:1px; overflow:hidden;">
+        <div id="youtube-player"></div>
+    </div>
+
+    <div class="marquee-container">
+        <marquee scrollamount="12">⚠️ BEM VINDO AO SUPER QUIZ ⚠️ QUE SANARÁ AS DÚVIDAS DOS BRASILEIROS 💯🔥</marquee>
+    </div>
+
+    <div class="container">
+        <h1 class="blink_me">✨ Quem sabe menos ✨</h1>
+        <button id="music-toggle" onclick="toggleMusica()">🔊 TOCAR MÚSICA 🎵</button>
+        <p></p>
+    
+        <!-- PERGUNTA 1 -->
+        <div class="question-block">
+            <div class="pergunta-titulo">1) Qual é a principal regra de contenção e comportamento para evitar ser morto pelo famoso SCP-173?</div>
+            
+            <!-- Substitua o 'src' pela URL da sua imagem. Se não tiver imagem, deixe como está! -->
+            <img class="img-placeholder img-pergunta" src="https://static.wikia.nocookie.net/super-poderes/images/b/b9/SCP-173.jpg/revision/latest?cb=20170117033731&path-prefix=pt-br" alt="[ IMAGEM DA PERGUNTA 1 AQUI ]">
+
+            <div class="alternativa">
+                <input type="radio" name="q1" value="A">
+                <img class="img-placeholder img-alternativa" src="https://images.ecycle.com.br/wp-content/uploads/2021/10/07121825/drop-of-water-gee46e2eb0_1920.jpg.webp" alt="[IMG A]">
+                A) Jogar água nele.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q1" value="B">
+                <img class="img-placeholder img-alternativa" src="https://static.vecteezy.com/ti/vetor-gratis/p1/17692616-olhos-grandes-icone-de-tamanho-grande-para-sorriso-emoji-vetor.jpg" alt="[IMG B]">
+                B) Nunca desviar o olhar ou piscar.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q1" value="C">
+                <img class="img-placeholder img-alternativa" src="https://www.shutterstock.com/image-photo/father-reading-bedtime-story-his-260nw-2554483917.jpg" alt="[IMG C]">
+                C) Ler uma história em voz alta.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q1" value="D">
+                <img class="img-placeholder img-alternativa" src="https://img.itch.zone/aW1nLzE2NDE2Mzc5LnBuZw==/347x500/YDwvXF.png" alt="[IMG D]">
+                D) Bater palmas três vezes.
+            </div>
+        </div>
+
+        <!-- PERGUNTA 2 -->
+        <div class="question-block">
+            <div class="pergunta-titulo">2) O famoso SCP-682 (O Réptil Difícil de Destruir) é conhecido pelo seu ódio absoluto a quê?</div>
+            
+            <img class="img-placeholder img-pergunta" src="https://i.pinimg.com/736x/0b/2b/75/0b2b75a5f3b82cb28ba0e0088ddf2060.jpg" alt="[ IMAGEM DA PERGUNTA 2 AQUI ]">
+
+            <div class="alternativa">
+                <input type="radio" name="q2" value="A">
+                <img class="img-placeholder img-alternativa" src="https://www.melhoresdestinos.com.br/wp-content/uploads/2020/06/praias-brasil-sancho.jpg" alt="[IMG A]">
+                A) À água salgada.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q2" value="B">
+                <img class="img-placeholder img-alternativa" src="https://upload.wikimedia.org/wikipedia/commons/0/07/Chinese_bell%2C_1664.jpg" alt="[IMG B]">
+                B) Ao som de sinos.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q2" value="C">
+                <img class="img-placeholder img-alternativa" src="https://s.dicio.com.br/organico.jpg" alt="[IMG C]">
+                C) A toda a vida orgânica.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q2" value="D">
+                <img class="img-placeholder img-alternativa" src="https://i.ytimg.com/vi/D4fXkSm3NIA/maxresdefault.jpg" alt="[IMG D]">
+                D) À escuridão total.
+            </div>
+        </div>
+
+        <!-- PERGUNTA 3 -->
+        <div class="question-block">
+            <div class="pergunta-titulo">3) A Fundação mantém vários protocolos e níveis de segurança. O que significa a sigla Keter na classificação de um objeto?</div>
+            
+            <img class="img-placeholder img-pergunta" src="https://loja.atibrasil.com.br/10559-thickbox_default/organizador-keter-stack-n-roll-com-3-modulos-keter-keter.jpg" alt="[ IMAGEM DA PERGUNTA 3 AQUI ]">
+
+            <div class="alternativa">
+                <input type="radio" name="q3" value="A">
+                <img class="img-placeholder img-alternativa" src="https://s2.glbimg.com/-rzbcLRrFfn7rkxe2-QtymVD8F4=/300x225/s.glbimg.com/jo/g1/f/original/2016/03/29/imoveis_economia_imovel.jpg" alt="[IMG A]">
+                A) Que ele é seguro e fácil de guardar.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q3" value="B">
+                <img class="img-placeholder img-alternativa" src="https://img.magnific.com/psd-premium/png-explosao-chamas-fogo-intenso_53876-651502.jpg?semt=ais_hybrid&w=740&q=80" alt="[IMG B]">
+                B) Que ele é extremamente fácil de ser destruído.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q3" value="C">
+                <img class="img-placeholder img-alternativa" src="https://i.ytimg.com/vi/UUoMJL0p1Tc/maxresdefault.jpg">
+                C) Que o objeto não pode ser contido de forma confiável e exige procedimentos complexos.
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q3" value="D">
+                <img class="img-placeholder img-alternativa" src="https://www.dicionarioinformal.com.br/image/i/615.png" alt="[IMG D]">
+                D) Que o objeto é inofensivo e pode ser usado por civis.
+            </div>
+        </div>
+
+        <!-- PERGUNTA 4 -->
+        <div class="question-block">
+            <div class="pergunta-titulo">4) Como é conhecido o simpático e pequeno ser esférico que tem um único olho enorme e está sempre mudando de cor?</div>
+            
+            <img class="img-placeholder img-pergunta" src="https://upload.wikimedia.org/wikipedia/en/6/6a/Mike_Wazowski.png" alt="[ IMAGEM DA PERGUNTA 4 AQUI ]">
+
+            <div class="alternativa">
+                <input type="radio" name="q4" value="A">
+                <img class="img-placeholder img-alternativa" src="https://static.wikia.nocookie.net/scp-battles/images/e/e7/Scp999.jpg/revision/latest/thumbnail/width/360/height/360?cb=20240811164215" alt="[IMG A]">
+                A) SCP-999 (O Cócegas).
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q4" value="B">
+                <img class="img-placeholder img-alternativa" src="https://tr.rbxcdn.com/180DAY-febab55736d65d7daf99a327c65571e5/500/280/Image/Jpeg/noFilter" alt="[IMG B]">
+                B) SCP-067 (Bizarro).
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q4" value="C">
+                <img class="img-placeholder img-alternativa" src="https://www.infoescola.com/wp-content/uploads/2023/08/corvo.jpg" alt="[IMG C]">
+                C) SCP-049 (O Médico da Peste).
+            </div>
+            <div class="alternativa">
+                <input type="radio" name="q4" value="D">
+                <img class="img-placeholder img-alternativa" src="https://static.wikia.nocookie.net/scp-db/images/7/7b/SCP-131.png/revision/latest?cb=20210603200000" alt="[IMG D]">
+                D) SCP-131 (Os "Olhos Pod").
+            </div>
+        </div>
+
+        <button onclick="verificarRespostas()">VER MEU RESULTADO! 😎</button>
+
+        <!-- Área onde o resultado vai aparecer -->
+        <div id="result"></div>
+
+    </div>
+
+    <!-- API do YouTube -->
+    <script src="https://www.youtube.com/iframe_api"></script>
+    <script>
+        let player;
+        let musicaTocando = false;
+
+        // Cria o player do YouTube assim que a API carregar
+        function onYouTubeIframeAPIReady() {
+            player = new YT.Player('youtube-player', {
+                height: '1',
+                width: '1',
+                videoId: '3hckt3DEX9k',
+                playerVars: {
+                    'autoplay': 0,
+                    'loop': 1,
+                    'playlist': '3hckt3DEX9k' // necessário pro loop funcionar
+                }
+            });
+        }
+
+        // Liga/desliga a música quando o botão é clicado
+        function toggleMusica() {
+            let botao = document.getElementById('music-toggle');
+
+            if (!musicaTocando) {
+                player.playVideo();
+                botao.innerHTML = "🔇 PARAR MÚSICA 🎵";
+                musicaTocando = true;
+            } else {
+                player.pauseVideo();
+                botao.innerHTML = "🔊 TOCAR MÚSICA 🎵";
+                musicaTocando = false;
+            }
+        }
+    </script>
+
+<script>
+
+        function verificarRespostas() {
+            let pontuacao = 0;
+            
+            // Pegar as respostas marcadas
+            let r1 = document.querySelector('input[name="q1"]:checked');
+            let r2 = document.querySelector('input[name="q2"]:checked');
+            let r3 = document.querySelector('input[name="q3"]:checked');
+            let r4 = document.querySelector('input[name="q4"]:checked');
+
+            // Verificar se respondeu tudo
+            if (!r1 || !r2 || !r3 || !r4) {
+                alert("Calma lá! Você precisa responder todas as perguntas antes de enviar! 🛑");
+                return;
+            }
+
+            // Checar os acertos
+            if (r1.value === 'B') pontuacao++;
+            if (r2.value === 'C') pontuacao++;
+            if (r3.value === 'C') pontuacao++;
+            if (r4.value === 'D') pontuacao++;
+
+            let divResultado = document.getElementById('result');
+            divResultado.style.display = "block"; // Mostra a div de resultado
+            
+            let mensagem = "<h2 class='blink_me'>Você acertou " + pontuacao + " de 4!!!</h2>";
+
+            if (pontuacao === 4) {
+                mensagem += "<h3>🏆 VOCÊ SABE MUITO MAIS!!! 🏆</h3>";
+            } else if (pontuacao >= 2) {
+                mensagem += "<h3>🍫 Sonho de valsa </h3>";
+            } else {
+                mensagem += "<h3>💀 Poser de scp 💀</h3>";
+            }
+
+            // Adiciona as explicações que você enviou
+            mensagem += `
+                <div class="gabarito">
+                    <p><b>GABARITO:</b></p>
+                    <p>✔️ <b>1-B</b>: Você não pode piscar enquanto estiver na mesma sala que o SCP-173.</p>
+                    <p>✔️ <b>2-C</b>: SCP-682 odeia a vida orgânica e tenta destruir tudo o que vê.</p>
+                    <p>✔️ <b>3-C</b>: A classe Keter indica que o Guia de Classes de Objetos é o mais desafiador e perigoso.</p>
+                    <p>✔️ <b>4-D</b>: SCP-131 são criaturas curiosas e amigáveis.</p>
+                </div>
+            `;
+
+            divResultado.innerHTML = mensagem;
+            
+            // Faz a tela rolar para baixo para ver o resultado
+            divResultado.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
